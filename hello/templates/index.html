@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Vidrio</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 650px; margin: 40px auto; padding: 20px; }
+        .caja { background: #f4f6f8; padding: 20px; border-radius: 8px; }
+        button { padding: 8px 16px; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .resultado { margin-top: 20px; font-size: 1.2em; font-weight: bold; color: #1a4d2e; }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Página para predicción de vidrio</h2>
+        <p>Ingresar los siguientes datos en ese orden y separados por punto y coma:<br>
+        <strong>RI; Na; Mg; Al; Si; K; Ca; Ba; Fe</strong></p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="resultado">
+            Predicción: {{ prediccion }}
+        </div>
+    </div>
+</body>
+</html>
